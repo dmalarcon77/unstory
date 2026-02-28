@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Alchemy of the Pitch — Storytelling Masterclass</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --magenta:#e040a0;
+  --hot-pink:#ff6eb4;
+  --fuchsia:#d946ef;
+  --teal:#00c9b7;
+  --cyan:#67e8f9;
+  --gold:#f5c842;
+  --amber:#fbbf24;
+  --peach:#fda4af;
+  --coral:#fb7185;
+  --mint:#34d399;
+  --lavender:#c084fc;
+  --sky:#7dd3fc;
+  --bg-deep:#110820;
+  --bg-card:rgba(255,255,255,0.045);
+  --glass:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.07);
+  --text:#f8f0ff;
+  --text-soft:rgba(248,240,255,0.72);
+  --text-dim:rgba(248,240,255,0.42);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',sans-serif;
+  background:var(--bg-deep);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.75;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ctext y='16' font-size='16'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E") 10 10,auto;
+}
+
+/* ===== AMBIENT LAYER ===== */
+.ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 100% 70% at 20% 80%, rgba(224,64,160,0.18), transparent 55%),
+    radial-gradient(ellipse 80% 60% at 85% 15%, rgba(245,200,66,0.12), transparent 50%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(0,201,183,0.1), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(103,232,249,0.08), transparent 45%);
+  animation:ambientShift 20s ease-in-out infinite alternate;
+}
+@keyframes ambientShift{
+  0%{filter:hue-rotate(0deg)}
+  100%{filter:hue-rotate(15deg)}
+}
+
+/* ===== STARS ===== */
+.star{
+  position:fixed;
+  border-radius:50%;
+  background:var(--text);
+  pointer-events:none;z-index:0;
+  animation:twinkle var(--d) ease-in-out infinite alternate;
+}
+@keyframes twinkle{0%{opacity:.15;transform:scale(.7)}100%{opacity:1;transform:scale(1.4)}}
+
+/* ===== FLOATERS ===== */
+.floater{
+  position:fixed;z-index:1;pointer-events:none;
+  animation:riseUp var(--spd) linear infinite;
+  opacity:0;font-size:var(--sz,1.6rem);
+  will-change:transform;
+}
+@keyframes riseUp{
+  0%{transform:translateY(105vh) rotate(0deg);opacity:0}
+  8%{opacity:.55}
+  88%{opacity:.55}
+  100%{transform:translateY(-8vh) rotate(var(--rot,360deg));opacity:0}
+}
+
+/* ===== PROGRESS ===== */
+.progress{
+  position:fixed;top:0;left:0;height:3px;z-index:9999;
+  background:linear-gradient(90deg,var(--magenta),var(--gold),var(--teal),var(--lavender));
+  background-size:300% 100%;
+  animation:progGrad 4s linear infinite;
+  transition:width .15s linear;width:0;
+}
+@keyframes progGrad{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:.85rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;
+  backdrop-filter:blur(24px);
+  background:rgba(17,8,32,0.65);
+  border-bottom:1px solid var(--border);
+  transition:background .4s;
+}
+nav.scrolled{background:rgba(17,8,32,0.92)}
+.nav-brand{
+  font-family:'Fredoka',sans-serif;
+  font-weight:600;font-size:1rem;
+  background:linear-gradient(135deg,var(--hot-pink),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.nav-links{display:flex;gap:.15rem;list-style:none;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{
+  color:var(--text-soft);text-decoration:none;
+  font-size:.72rem;font-weight:500;
+  padding:.4rem .75rem;border-radius:100px;
+  transition:all .3s;letter-spacing:.04em;text-transform:uppercase;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,255,255,.07)}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:6rem 2rem 4rem;position:relative;overflow:hidden;
+}
+.hero-badge{
+  display:inline-block;
+  font-family:'Caveat',cursive;font-size:1.15rem;
+  color:var(--cyan);
+  border:2px dashed rgba(103,232,249,.35);
+  padding:.4rem 1.5rem;border-radius:100px;
+  margin-bottom:2rem;
+  animation:fadeUp .8s ease .1s both;
+  transform:rotate(-2deg);
+}
+.hero h1{
+  font-family:'Fredoka',sans-serif;
+  font-size:clamp(3.5rem,11vw,8.5rem);
+  font-weight:700;line-height:.95;
+  margin-bottom:1rem;
+  animation:heroFloat 7s ease-in-out infinite, fadeUp .9s ease .25s both;
+}
+.hero h1 .line1{
+  display:block;
+  background:linear-gradient(135deg,var(--hot-pink),var(--fuchsia),var(--lavender));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:250% 250%;animation:shimmer 5s ease infinite;
+}
+.hero h1 .line2{
+  display:block;font-family:'Playfair Display',serif;font-style:italic;font-weight:600;
+  font-size:.55em;
+  background:linear-gradient(135deg,var(--gold),var(--amber),var(--peach));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-size:250% 250%;animation:shimmer 5s ease 1.5s infinite;
+}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-sub{
+  font-size:1.1rem;color:var(--text-soft);max-width:580px;
+  margin:1rem auto 2rem;animation:fadeUp .9s ease .6s both;font-weight:300;
+}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:.7rem;
+  background:linear-gradient(135deg,var(--magenta),var(--fuchsia));
+  color:#fff;font-family:'Fredoka',sans-serif;font-size:1rem;font-weight:600;
+  border:none;padding:.95rem 2.4rem;border-radius:100px;
+  cursor:pointer;text-decoration:none;
+  transition:all .4s cubic-bezier(.175,.885,.32,1.275);
+  animation:fadeUp .9s ease .85s both;position:relative;overflow:hidden;
+}
+.hero-cta:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 24px 60px rgba(224,64,160,.45)}
+.hero-cta::before{
+  content:'';position:absolute;inset:-50%;
+  background:conic-gradient(transparent,rgba(255,255,255,.2),transparent,transparent);
+  animation:spin 4s linear infinite;
+}
+.hero-cta span{position:relative;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.scroll-hint{
+  position:absolute;bottom:2.5rem;
+  font-family:'Caveat',cursive;font-size:1.15rem;color:var(--text-dim);
+  animation:fadeUp 1s ease 1.5s both;
+  display:flex;flex-direction:column;align-items:center;gap:.2rem;
+}
+.scroll-hint .arr{animation:bounce 2s ease infinite 2s}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== GENERAL SECTION ===== */
+section{padding:7rem 2rem;position:relative}
+.sec-inner{max-width:960px;margin:0 auto}
+
+.sec-emoji{font-size:3.5rem;display:block;margin-bottom:.8rem;animation:wiggle 4s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(6deg)}75%{transform:rotate(-6deg)}}
+
+.sec-doodle{
+  font-family:'Caveat',cursive;font-size:1.15rem;
+  display:inline-block;padding:.3rem 1rem;border-radius:100px;
+  margin-bottom:1.2rem;transform:rotate(-1.5deg);
+}
+.dk-pink{color:var(--hot-pink);border:2px dashed rgba(255,110,180,.35)}
+.dk-teal{color:var(--teal);border:2px dashed rgba(0,201,183,.35)}
+.dk-gold{color:var(--gold);border:2px dashed rgba(245,200,66,.35)}
+.dk-lav{color:var(--lavender);border:2px dashed rgba(192,132,252,.35)}
+.dk-mint{color:var(--mint);border:2px dashed rgba(52,211,153,.35)}
+.dk-coral{color:var(--coral);border:2px dashed rgba(251,113,133,.35)}
+
+.sec-title{
+  font-family:'Fredoka',sans-serif;
+  font-size:clamp(2.2rem,6vw,4rem);font-weight:700;line-height:1.08;margin-bottom:1.2rem;
+}
+.sec-sub{
+  font-size:1.08rem;color:var(--text-soft);max-width:680px;margin-bottom:2.5rem;font-weight:300;
+}
+.sec-sub em{font-family:'Caveat',cursive;font-size:1.25rem;font-style:normal;color:var(--gold)}
+
+/* ===== PULL QUOTE ===== */
+.pq{text-align:center;padding:5rem 2rem;position:relative}
+.pq blockquote{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.5rem,4vw,2.6rem);font-weight:600;font-style:italic;
+  line-height:1.35;max-width:780px;margin:0 auto;
+}
+.pq .hl{
+  background:linear-gradient(135deg,var(--hot-pink),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.pq cite{
+  display:block;font-family:'Caveat',cursive;font-size:1.2rem;
+  color:var(--text-dim);margin-top:1rem;font-style:normal;
+}
+
+/* ===== CARDS ===== */
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:2rem}
+
+.cd{
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:22px;padding:2.2rem 1.8rem;
+  transition:all .5s cubic-bezier(.175,.885,.32,1.275);
+  cursor:default;position:relative;overflow:hidden;
+}
+.cd::after{
+  content:'';position:absolute;inset:-2px;border-radius:22px;
+  background:conic-gradient(from var(--a,0deg),transparent,var(--gc),transparent,transparent);
+  opacity:0;transition:opacity .4s;z-index:-1;filter:blur(14px);
+}
+.cd:hover{transform:translateY(-7px) rotate(var(--tl,-1deg));border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.06)}
+.cd:hover::after{opacity:.55}
+.cd .ce{font-size:2.2rem;margin-bottom:.8rem;display:block}
+.cd h3{font-family:'Fredoka',sans-serif;font-size:1.25rem;font-weight:600;margin-bottom:.5rem}
+.cd p{font-size:.9rem;color:var(--text-soft);line-height:1.7}
+
+.gp{--gc:var(--hot-pink);--tl:-1.5deg}
+.gt{--gc:var(--teal);--tl:1deg}
+.gg{--gc:var(--gold);--tl:-1deg}
+.gl{--gc:var(--lavender);--tl:1.5deg}
+.gm{--gc:var(--mint);--tl:-1deg}
+.gc{--gc:var(--coral);--tl:1deg}
+
+/* ===== ACCORDION ===== */
+.acc{margin-bottom:.8rem;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;background:var(--bg-card);transition:all .3s}
+.acc:hover{border-color:rgba(255,255,255,.1)}
+.acc-h{
+  padding:1.3rem 1.8rem;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  user-select:none;transition:background .3s;
+}
+.acc-h:hover{background:rgba(255,255,255,.025)}
+.acc-h h3{font-family:'Fredoka',sans-serif;font-size:1.15rem;font-weight:600;display:flex;align-items:center;gap:.7rem}
+.acc-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:50%;
+  font-family:'Caveat',cursive;font-size:1.1rem;font-weight:700;flex-shrink:0;
+}
+.np{background:rgba(255,110,180,.15);color:var(--hot-pink)}
+.nt{background:rgba(0,201,183,.15);color:var(--teal)}
+.ng{background:rgba(245,200,66,.15);color:var(--gold)}
+.nl{background:rgba(192,132,252,.15);color:var(--lavender)}
+
+.acc-tog{
+  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.04);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .3s;
+}
+.acc-tog svg{transition:transform .35s;color:var(--text-soft)}
+.acc.open .acc-tog svg{transform:rotate(180deg)}
+
+.acc-b{max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s}
+.acc.open .acc-b{max-height:2200px;padding:0 1.8rem 1.8rem}
+.acc-bi{padding-top:.5rem;border-top:1px solid var(--border)}
+.acc-b p{color:var(--text-soft);margin-bottom:.8rem;font-size:.93rem}
+
+.hbox{
+  padding:1.3rem 1.5rem;border-radius:14px;margin:1.2rem 0;
+  font-size:.9rem;line-height:1.75;color:var(--text-soft);
+}
+.hbox strong{color:var(--text)}
+.hb-p{background:rgba(255,110,180,.08);border-left:3px solid var(--hot-pink)}
+.hb-t{background:rgba(0,201,183,.08);border-left:3px solid var(--teal)}
+.hb-g{background:rgba(245,200,66,.08);border-left:3px solid var(--gold)}
+.hb-l{background:rgba(192,132,252,.08);border-left:3px solid var(--lavender)}
+
+/* ===== FRAMEWORK VISUAL ===== */
+.fw{display:flex;gap:0;margin:2.5rem 0;border-radius:22px;overflow:hidden}
+.fw-s{
+  flex:1;padding:2.5rem 1.8rem;text-align:center;
+  transition:flex .45s cubic-bezier(.175,.885,.32,1.275);cursor:default;
+}
+.fw-s:hover{flex:1.35}
+.fw-s h3{font-family:'Fredoka',sans-serif;font-size:1.25rem;margin-bottom:.4rem}
+.fw-s p{font-size:.85rem;opacity:.85}
+.fw-1{background:linear-gradient(180deg,rgba(0,201,183,.28),rgba(0,201,183,.08))}
+.fw-2{background:linear-gradient(180deg,rgba(245,200,66,.28),rgba(245,200,66,.08))}
+.fw-3{background:linear-gradient(180deg,rgba(224,64,160,.28),rgba(224,64,160,.08))}
+
+/* ===== ECO GRID ===== */
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem}
+.eco-cd{
+  text-align:center;padding:2.8rem 1.5rem;border-radius:22px;
+  border:1.5px solid var(--border);background:var(--bg-card);
+  transition:all .45s cubic-bezier(.175,.885,.32,1.275);cursor:default;
+}
+.eco-cd:hover{transform:translateY(-7px);border-color:rgba(255,255,255,.14)}
+.eco-i{font-size:3rem;margin-bottom:.8rem;display:block;animation:wiggle 4s ease-in-out infinite}
+.eco-cd h3{font-family:'Fredoka',sans-serif;font-size:1.3rem;margin-bottom:.4rem}
+.eco-cd p{font-size:.88rem;color:var(--text-soft)}
+
+/* ===== PITCH STEPS ===== */
+.ps{margin-top:2rem}
+.ps-item{display:flex;gap:1.8rem;margin-bottom:2.2rem;align-items:flex-start}
+.ps-dot{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;position:relative;
+}
+.ps-dot::after{
+  content:'';position:absolute;top:56px;left:50%;transform:translateX(-50%);
+  width:2px;height:calc(100% + 1.2rem);
+  background:linear-gradient(to bottom,var(--border),transparent);
+}
+.ps-item:last-child .ps-dot::after{display:none}
+.ps-c h3{font-family:'Fredoka',sans-serif;font-size:1.12rem;font-weight:600;margin-bottom:.25rem}
+.ps-c .ps-tag{font-family:'Caveat',cursive;font-size:1rem;margin-bottom:.4rem;display:inline-block}
+.ps-c p{font-size:.9rem;color:var(--text-soft)}
+
+/* ===== NARRATIVE ARCS ===== */
+.arcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem;margin-top:1.5rem}
+.arc{
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:16px;padding:1.8rem;text-align:center;
+  transition:all .3s;cursor:default;
+}
+.arc:hover{border-color:rgba(255,255,255,.12);transform:translateY(-3px)}
+.arc-flow{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.9rem;font-weight:500}
+.arc-flow span:not(.aw){padding:.35rem .85rem;border-radius:100px;background:rgba(255,255,255,.05)}
+.aw{color:var(--text-dim);font-family:'Caveat',cursive;font-size:1.1rem}
+
+/* ===== EXERCISES ===== */
+.ex{
+  background:linear-gradient(135deg,rgba(224,64,160,.06),rgba(0,201,183,.06));
+  border:1.5px solid rgba(255,255,255,.07);border-radius:22px;
+  padding:2.5rem 2rem;margin:1.8rem 0;position:relative;
+}
+.ex::before{
+  content:attr(data-label);position:absolute;top:-.55rem;left:1.8rem;
+  font-family:'Caveat',cursive;font-size:.85rem;font-weight:600;
+  background:var(--bg-deep);padding:.15rem .9rem;border-radius:100px;
+  border:1.5px dashed rgba(0,201,183,.35);color:var(--teal);
+}
+.ex h4{font-family:'Fredoka',sans-serif;font-size:1.15rem;margin-bottom:.6rem}
+.ex p{color:var(--text-soft);font-size:.9rem;margin-bottom:.8rem}
+.ex textarea{
+  width:100%;min-height:95px;background:rgba(0,0,0,.28);
+  border:1.5px solid rgba(255,255,255,.08);border-radius:14px;
+  padding:1rem;color:var(--text);font-family:'Outfit',sans-serif;
+  font-size:.9rem;resize:vertical;line-height:1.65;transition:border-color .3s;
+}
+.ex textarea:focus{outline:none;border-color:var(--teal)}
+.ex textarea::placeholder{color:var(--text-dim)}
+
+/* ===== TAKEAWAY PILLS ===== */
+.tk{display:flex;flex-direction:column;gap:.65rem;margin-top:1.5rem}
+.tk-i{
+  display:flex;align-items:flex-start;gap:.8rem;
+  padding:.9rem 1.1rem;background:rgba(255,255,255,.025);
+  border-radius:14px;border:1px solid rgba(255,255,255,.04);
+  font-size:.9rem;color:var(--text-soft);transition:all .3s;
+}
+.tk-i:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.08)}
+.tk-d{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:.55rem}
+.dp{background:var(--hot-pink)}.dt{background:var(--teal)}.dg{background:var(--gold)}.dm{background:var(--mint)}
+
+/* ===== STORIES ===== */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;margin-top:2rem}
+.sc{
+  background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:22px;padding:2.5rem 1.8rem;
+  transition:all .45s cubic-bezier(.175,.885,.32,1.275);cursor:default;
+}
+.sc:hover{transform:translateY(-6px) rotate(var(--r,0deg));border-color:rgba(255,255,255,.14)}
+.sc .se{font-size:2.8rem;margin-bottom:.8rem;display:block}
+.sc h3{font-family:'Fredoka',sans-serif;font-size:1.25rem;margin-bottom:.2rem}
+.sc .ss{font-family:'Caveat',cursive;font-size:1rem;color:var(--text-dim);margin-bottom:.8rem}
+.sc p{font-size:.9rem;color:var(--text-soft)}
+
+/* ===== FUN BUBBLES ===== */
+.bub-row{display:flex;gap:1.4rem;margin:2rem 0;flex-wrap:wrap;justify-content:center}
+.bub{
+  background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.07);
+  border-radius:50%;width:160px;height:160px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:1rem;
+  transition:all .45s cubic-bezier(.175,.885,.32,1.275);cursor:default;
+}
+.bub:hover{transform:scale(1.13);border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.07)}
+.bub-n{font-family:'Fredoka',sans-serif;font-size:1.8rem;font-weight:700;line-height:1}
+.bub-l{font-family:'Caveat',cursive;font-size:1rem;color:var(--text-dim);margin-top:.2rem}
+
+/* ===== INTERACTIVE PLAYGROUND ===== */
+.play{
+  background:rgba(255,255,255,.025);border:2px dashed rgba(255,255,255,.08);
+  border-radius:28px;padding:2.5rem 2rem;text-align:center;
+  margin:2.5rem 0;position:relative;overflow:hidden;
+}
+.play-t{font-family:'Fredoka',sans-serif;font-size:1.4rem;margin-bottom:.3rem}
+.play-h{font-family:'Caveat',cursive;font-size:1.15rem;color:var(--gold);margin-bottom:1rem}
+.play-zone{
+  position:relative;width:100%;min-height:220px;
+  border-radius:18px;overflow:hidden;cursor:pointer;
+  background:rgba(0,0,0,.15);border:1px solid var(--border);
+}
+.play-word{
+  position:absolute;
+  padding:.5rem 1rem;border-radius:12px;
+  font-family:'Fredoka',sans-serif;font-weight:500;font-size:.82rem;
+  cursor:grab;user-select:none;white-space:nowrap;
+  animation:gentleDrift var(--fd,4s) ease-in-out infinite alternate;
+}
+@keyframes gentleDrift{
+  0%{transform:translate(0,0) rotate(var(--rs,-3deg))}
+  100%{transform:translate(var(--ddx,10px),var(--ddy,-12px)) rotate(var(--re,3deg))}
+}
+
+/* ===== REVEAL ===== */
+.rv{opacity:0;transform:translateY(45px);transition:all .9s cubic-bezier(.16,1,.3,1)}
+.rv.vis{opacity:1;transform:translateY(0)}
+
+/* ===== FOOTER ===== */
+footer{padding:4rem 2rem;text-align:center;position:relative;z-index:10;border-top:1px solid var(--border)}
+footer p{color:var(--text-dim);font-size:.82rem}
+.ft-brand{
+  font-family:'Fredoka',sans-serif;font-size:1.1rem;font-weight:600;
+  background:linear-gradient(135deg,var(--hot-pink),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.3rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav{padding:.7rem 1rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.2rem}
+  .cg,.sg{grid-template-columns:1fr}
+  .fw{flex-direction:column}
+  .fw-s:hover{flex:1}
+  .eco{grid-template-columns:1fr}
+  .ps-item{flex-direction:column;gap:.8rem}
+  .ps-dot::after{display:none}
+  .bub-row{gap:.8rem}
+  .bub{width:130px;height:130px}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient"></div>
+<div id="stars"></div>
+<div id="floaters"></div>
+<div class="progress" id="prog"></div>
+
+<nav id="nav">
+  <div class="nav-brand">The Alchemy of the Pitch</div>
+  <ul class="nav-links">
+    <li><a href="#heart">Heart</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#intro-fw">Introduce</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#eco">Ecosystem</a></li>
+    <li><a href="#pitch">Pitch</a></li>
+    <li><a href="#practice">Practice</a></li>
+  </ul>
+</nav>
+
+<!-- ======= HERO ======= -->
+<section class="hero">
+  <span class="hero-badge">~ a storytelling masterclass ~</span>
+  <h1>
+    <span class="line1">Cut Through</span>
+    <span class="line2">the Noise</span>
+  </h1>
+  <p class="hero-sub">Learn to tell stories that move people, build trust, and turn ideas into influence &#8212; with clarity, conviction, and a little bit of magic.</p>
+  <a href="#heart" class="hero-cta"><span>Begin the Journey &#10024;</span></a>
+  <div class="scroll-hint"><span>float down to explore</span><span class="arr">&#8595;</span></div>
+</section>
+
+<!-- ======= LESSON 1: HEART ======= -->
+<section id="heart">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x1F525;</span>
+    <span class="sec-doodle dk-pink">~ lesson one ~</span>
+    <h2 class="sec-title" style="color:var(--hot-pink)">Speak from<br>the Heart</h2>
+    <p class="sec-sub">Your idea is your conviction &#8212; you want to feel it in your bones. If your heart is not at the root of the idea, <em>whatever grows will be less resilient.</em></p>
+
+    <div class="pq" style="padding:3rem 0">
+      <blockquote>&#8220;To pitch is to offer a piece of your truth. When your internal <span class="hl">&#8216;Yes&#8217;</span> is loud enough, it silences the external &#8216;No.&#8217;&#8221;</blockquote>
+    </div>
+
+    <div class="cg">
+      <div class="cd gp">
+        <span class="ce">&#x1F496;</span>
+        <h3>Conviction is Contagious</h3>
+        <p>People decide based on resonance, then build a scaffold of facts to justify that decision. Lead with the heart to open the door; follow with the head to provide certainty.</p>
+      </div>
+      <div class="cd gt">
+        <span class="ce">&#x1F9E0;</span>
+        <h3>The Amygdala Audit</h3>
+        <p>Before processing your logic, your audience&#8217;s emotional brain conducts a silent survival audit. If your delivery feels hollow, their rational mind shuts down before you begin.</p>
+      </div>
+      <div class="cd gg">
+        <span class="ce">&#x1F3D7;&#xFE0F;</span>
+        <h3>The Logic Scaffold</h3>
+        <p>Your data isn&#8217;t what closes the deal &#8212; it&#8217;s the intellectual permission you give your audience to justify the trust they already feel. Emotion is the mortar that makes logic stick.</p>
+      </div>
+    </div>
+
+    <div class="tk" style="margin-top:2.2rem">
+      <div class="tk-i"><span class="tk-d dp"></span>Your &#8220;Why&#8221; is your root system &#8212; it keeps you upright in the storm of a high-pressure pitch.</div>
+      <div class="tk-i"><span class="tk-d dt"></span>Language is architecture. Replace &#8220;We hope to achieve...&#8221; with &#8220;We are committed to...&#8221; and feel the difference.</div>
+      <div class="tk-i"><span class="tk-d dg"></span>Silence is the sound of certainty. A strategic pause signals you are standing still to be understood, not rushing to be liked.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= LESSON 2: AUDIENCE ======= -->
+<section id="audience">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x1F3AF;</span>
+    <span class="sec-doodle dk-teal">~ lesson two ~</span>
+    <h2 class="sec-title" style="color:var(--teal)">Know Who<br>Is Listening</h2>
+    <p class="sec-sub">You&#8217;re addressing people&#8217;s nervous systems, not just their titles. <em>Emotional safety is the front door.</em></p>
+
+    <div class="acc open">
+      <div class="acc-h" onclick="togAcc(this)">
+        <h3><span class="acc-num nt">1</span>The Biological Gatekeeper</h3>
+        <div class="acc-tog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="acc-b"><div class="acc-bi">
+        <p>The amygdala &#8212; a small, almond-shaped cluster in the temporal lobe &#8212; acts as the brain&#8217;s emotional sentinel. It scans for &#8220;threats&#8221;: not just physical ones, but the threat of wasted time, social risk, or professional failure.</p>
+        <div class="hbox hb-t"><strong>Key Insight:</strong> If your pitch is dry, confusing, or disconnected, the amygdala triggers a subtle &#8220;freeze&#8221; response. The listener&#8217;s brain goes offline to your logic. You must soothe the sentinel before you can reach the seat of reason.</div>
+      </div></div>
+    </div>
+    <div class="acc">
+      <div class="acc-h" onclick="togAcc(this)">
+        <h3><span class="acc-num np">2</span>Tailoring Creates Safety</h3>
+        <div class="acc-tog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="acc-b"><div class="acc-bi">
+        <p>When you customize your conversation, you signal: &#8220;You are safe here. I&#8217;ve taken the time to understand your viewpoint.&#8221; This calms the emotional gatekeeper and opens the path to the prefrontal cortex &#8212; where complex reasoning happens.</p>
+        <div class="hbox hb-p"><strong>Remember:</strong> Tailoring isn&#8217;t pandering &#8212; it&#8217;s curating safety. The persona is a human, not a title. Whether they are a CFO or a minister, they are governed by ancient instincts.</div>
+      </div></div>
+    </div>
+    <div class="acc">
+      <div class="acc-h" onclick="togAcc(this)">
+        <h3><span class="acc-num ng">3</span>Feeling First, Facts Second</h3>
+        <div class="acc-tog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+      </div>
+      <div class="acc-b"><div class="acc-bi">
+        <p>People decide based on feelings, then justify those decisions with facts. Your technical data is the scaffold &#8212; the intellectual permission you give your audience to walk away saying &#8220;I chose this because of the data&#8221; when they really chose it because they felt trust.</p>
+        <div class="hbox hb-g"><strong>The Strategic Edge:</strong> When technical brilliance is wrapped in conviction, it creates a &#8220;neuro-tag&#8221; that anchors the message in long-term memory. Influence is not the transfer of information &#8212; it is the creation of permanent resonance.</div>
+      </div></div>
+    </div>
+
+    <div class="tk" style="margin-top:2rem">
+      <div class="tk-i"><span class="tk-d dt"></span>The nervous system is the front door &#8212; settle their spirit before speaking to their intellect.</div>
+      <div class="tk-i"><span class="tk-d dp"></span>Presence is your power &#8212; reading the room biologically lets you steer toward clarity before the &#8220;freeze&#8221; takes hold.</div>
+      <div class="tk-i"><span class="tk-d dg"></span>When you address someone&#8217;s specific fear, you transform from a &#8220;vendor&#8221; into a visionary partner.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= WORD PLAYGROUND ======= -->
+<section>
+  <div class="sec-inner rv">
+    <div class="play" id="playground">
+      <h3 class="play-t">&#x1F3A8; Story Ingredient Playground</h3>
+      <p class="play-h">click anywhere to toss in a new ingredient!</p>
+      <div class="play-zone" id="pzone">
+        <div class="play-word" style="background:rgba(255,110,180,.18);color:var(--hot-pink);left:8%;top:25%;--fd:3.8s;--ddx:10px;--ddy:-14px;--rs:-3deg;--re:4deg">Conviction</div>
+        <div class="play-word" style="background:rgba(0,201,183,.18);color:var(--teal);left:50%;top:55%;--fd:4.5s;--ddx:-14px;--ddy:-10px;--rs:2deg;--re:-4deg">Safety</div>
+        <div class="play-word" style="background:rgba(245,200,66,.18);color:var(--gold);left:25%;top:12%;--fd:5.2s;--ddx:16px;--ddy:-20px;--rs:-2deg;--re:5deg">Clarity</div>
+        <div class="play-word" style="background:rgba(192,132,252,.18);color:var(--lavender);left:65%;top:72%;--fd:3.5s;--ddx:-8px;--ddy:-16px;--rs:4deg;--re:-2deg">Purpose</div>
+        <div class="play-word" style="background:rgba(52,211,153,.18);color:var(--mint);left:12%;top:68%;--fd:4.8s;--ddx:12px;--ddy:-8px;--rs:-4deg;--re:3deg">Trust</div>
+        <div class="play-word" style="background:rgba(251,113,133,.18);color:var(--coral);left:72%;top:20%;--fd:4s;--ddx:-10px;--ddy:-18px;--rs:3deg;--re:-5deg">Courage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= INTRODUCE YOURSELF ======= -->
+<section id="intro-fw">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x1F44B;</span>
+    <span class="sec-doodle dk-gold">~ the framework ~</span>
+    <h2 class="sec-title" style="color:var(--gold)">Introduce Yourself<br>with Confidence</h2>
+    <p class="sec-sub">A three-part framework that works everywhere &#8212; meetings, boardrooms, chance encounters. <em>Present, Past, Future.</em></p>
+
+    <div class="fw">
+      <div class="fw-s fw-1"><h3>&#10022; Present</h3><p>Who you are now. Your name, role, and current focus.</p></div>
+      <div class="fw-s fw-2"><h3>&#10022; Past</h3><p>Your credibility. Background, experience, accomplishments.</p></div>
+      <div class="fw-s fw-3"><h3>&#10022; Future</h3><p>Your enthusiasm. What excites you about what&#8217;s ahead.</p></div>
+    </div>
+
+    <div class="cg">
+      <div class="cd gt"><span class="ce">&#x1F464;</span><h3>Introducing Yourself</h3><p><em style="font-family:'Caveat',cursive;font-size:1.05rem;color:var(--gold)">&#8220;Hi, I&#8217;m Ashley and I&#8217;m a software engineer. My background is in computer science &#8212; before this team, I worked with big data in healthcare. I&#8217;m thrilled to tackle our clients&#8217; biggest challenges.&#8221;</em></p></div>
+      <div class="cd gg"><span class="ce">&#x1F4A1;</span><h3>Introducing Your Project</h3><p><em style="font-family:'Caveat',cursive;font-size:1.05rem;color:var(--gold)">&#8220;I&#8217;m building a platform to integrate DPI safeguards into municipalities. Currently, governments work in silos. My goal is an open-source hub that saves time and creates transparency.&#8221;</em></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= THREE STORIES ======= -->
+<section id="stories">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x1F4DA;</span>
+    <span class="sec-doodle dk-lav">~ three stories in your pocket ~</span>
+    <h2 class="sec-title" style="color:var(--lavender)">Your Back-Pocket<br>Stories</h2>
+    <p class="sec-sub">To lead is to be a librarian of human experience. Keep these three narratives <em>ready at all times.</em></p>
+
+    <div class="sg">
+      <div class="sc" style="--r:-1.5deg"><span class="se">&#x1F331;</span><h3>The Origin</h3><p class="ss">The &#8220;Why&#8221; Story</p><p>The moment you realized the world was broken in a specific way, and you decided to fix it. This establishes your authority and your humanity.</p></div>
+      <div class="sc" style="--r:1deg"><span class="se">&#x1F30A;</span><h3>The Ripple</h3><p class="ss">The &#8220;Who&#8221; Story</p><p>A story about one person whose life was transformed by what you&#8217;re building. This moves the pitch from the abstract to the visceral.</p></div>
+      <div class="sc" style="--r:-0.5deg"><span class="se">&#x1F52D;</span><h3>The Vision</h3><p class="ss">The &#8220;What If&#8221; Story</p><p>Paint a picture of the future where your idea has succeeded. This is your lighthouse &#8212; it gives your audience a destination to sail toward.</p></div>
+    </div>
+
+    <h3 style="font-family:'Fredoka',sans-serif;font-size:1.3rem;margin-top:3rem;margin-bottom:1rem">Narrative Arcs</h3>
+    <p style="color:var(--text-soft);margin-bottom:1.2rem;font-size:.95rem">Every story follows an emotional journey. How will they feel at the beginning? What are you building to? How should they feel when it&#8217;s over?</p>
+    <div class="arcs">
+      <div class="arc"><div class="arc-flow"><span style="color:var(--teal)">Curiosity</span><span class="aw">&#8594;</span><span style="color:var(--gold)">Tension</span><span class="aw">&#8594;</span><span style="color:var(--mint)">Relief</span></div></div>
+      <div class="arc"><div class="arc-flow"><span style="color:var(--hot-pink)">Empathy</span><span class="aw">&#8594;</span><span style="color:var(--coral)">Anxiety</span><span class="aw">&#8594;</span><span style="color:var(--gold)">Hope</span></div></div>
+      <div class="arc"><div class="arc-flow"><span style="color:var(--cyan)">Connection</span><span class="aw">&#8594;</span><span style="color:var(--fuchsia)">Suspense</span><span class="aw">&#8594;</span><span style="color:var(--teal)">Understanding</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= ECOSYSTEM ======= -->
+<section id="eco">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x1F310;</span>
+    <span class="sec-doodle dk-mint">~ lesson three ~</span>
+    <h2 class="sec-title" style="color:var(--mint)">Build Your<br>Ecosystem</h2>
+    <p class="sec-sub">No initiative survives on conviction alone. Power thrives through connection. <em>Think in systems, not silos.</em></p>
+
+    <div class="eco">
+      <div class="eco-cd"><span class="eco-i">&#x2693;</span><h3 style="color:var(--teal)">The Harbor</h3><p>Trusted allies who provide safe passage for your ideas. They shelter your early, vulnerable thinking so it can grow.</p></div>
+      <div class="eco-cd"><span class="eco-i">&#x1FA9E;</span><h3 style="color:var(--gold)">The Mirror</h3><p>Those who give sharp, constructive feedback. They challenge you not to tear you down, but to build you up with rigor.</p></div>
+      <div class="eco-cd"><span class="eco-i">&#x1F4A8;</span><h3 style="color:var(--hot-pink)">The Wind</h3><p>Cheerleaders who carry your name into rooms you haven&#8217;t entered yet. They amplify your reach far beyond your own presence.</p></div>
+    </div>
+
+    <div class="tk" style="margin-top:2rem">
+      <div class="tk-i"><span class="tk-d dt"></span>A room full of mirrors that only reflect your best self is not a network &#8212; it&#8217;s an echo chamber.</div>
+      <div class="tk-i"><span class="tk-d dg"></span>Gaps are strategic risks. An underdeveloped Mirror leaves you exposed. A missing Wind limits reach.</div>
+      <div class="tk-i"><span class="tk-d dp"></span>Ask yourself: Who plays each role? Where are the gaps? Am I making it easy for my Mirrors to be honest?</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= BIG QUOTE ======= -->
+<div class="pq rv">
+  <blockquote>&#8220;Status in leadership isn&#8217;t about volume. It&#8217;s about <span class="hl">resonance.</span> Clarity is the quietest room in a noisy house.&#8221;</blockquote>
+  <cite>&#8212; the tender seed of clarity &#x1F331;</cite>
+</div>
+
+<!-- ======= PITCH ANATOMY ======= -->
+<section id="pitch">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x1F3A4;</span>
+    <span class="sec-doodle dk-coral">~ lesson six ~</span>
+    <h2 class="sec-title" style="color:var(--coral)">Anatomy of<br>a Pitch</h2>
+    <p class="sec-sub">Structure doesn&#8217;t limit authenticity &#8212; <em>it protects it.</em> Here is the arc of the possible.</p>
+
+    <div class="ps">
+      <div class="ps-item"><div class="ps-dot" style="background:rgba(255,110,180,.15)">&#x1FA9D;</div><div class="ps-c"><span class="ps-tag" style="color:var(--hot-pink)">The Invocation</span><h3>The Hook</h3><p>Start with a truth. Not a statistic, but a realization. Name a feeling or friction they know all too well.</p></div></div>
+      <div class="ps-item"><div class="ps-dot" style="background:rgba(0,0,0,.3)">&#x1F311;</div><div class="ps-c"><span class="ps-tag" style="color:var(--text-dim)">The Problem</span><h3>The Shadow</h3><p>Describe the current landscape with honesty. What is hurting? What is being wasted? Make the pain of the status quo feel real.</p></div></div>
+      <div class="ps-item"><div class="ps-dot" style="background:rgba(245,200,66,.15)">&#x2728;</div><div class="ps-c"><span class="ps-tag" style="color:var(--gold)">The Solution</span><h3>The Light</h3><p>Introduce your idea not as a product, but as a resolution. Where technical brilliance meets human need.</p></div></div>
+      <div class="ps-item"><div class="ps-dot" style="background:rgba(0,201,183,.15)">&#x1F33F;</div><div class="ps-c"><span class="ps-tag" style="color:var(--teal)">The Roots</span><h3>The Evidence</h3><p>Share the data, progress, and mechanics. Show them your vision has strength to break through the pavement.</p></div></div>
+      <div class="ps-item"><div class="ps-dot" style="background:rgba(52,211,153,.15)">&#x1F309;</div><div class="ps-c"><span class="ps-tag" style="color:var(--mint)">The Bridge</span><h3>The Invitation</h3><p>Don&#8217;t just ask for buy-in. Invite them to be part of the story. Give them a role in the ecosystem you&#8217;re building.</p></div></div>
+    </div>
+
+    <h3 style="font-family:'Fredoka',sans-serif;font-size:1.15rem;margin-top:2rem;margin-bottom:.8rem">Key Slides to Prepare</h3>
+    <div class="tk">
+      <div class="tk-i"><span class="tk-d dp"></span>Problem / Opportunity / Solution &#8212; the core value proposition</div>
+      <div class="tk-i"><span class="tk-d dt"></span>Team &#8212; who you are and why you&#8217;re the right people</div>
+      <div class="tk-i"><span class="tk-d dg"></span>Business model &amp; go-to-market strategy</div>
+      <div class="tk-i"><span class="tk-d dm"></span>Current status, milestones, and the clear ask</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= STATUS & POWER ======= -->
+<section>
+  <div class="sec-inner rv" style="text-align:center">
+    <span class="sec-emoji">&#x1F451;</span>
+    <span class="sec-doodle dk-gold">~ lesson four ~</span>
+    <h2 class="sec-title" style="color:var(--gold)">Status &amp; Power</h2>
+    <p class="sec-sub" style="margin:0 auto 2rem;text-align:center">The goal of speaking from the heart is to build a direct path to influence. <em>Clarity is the mechanism. Trust is the outcome.</em></p>
+
+    <div class="bub-row">
+      <div class="bub"><span class="bub-n" style="color:var(--hot-pink)">&#x1F4AC;</span><span class="bub-l">speak with clarity</span></div>
+      <div class="bub"><span class="bub-n" style="color:var(--teal)">&#x1F91D;</span><span class="bub-l">build trust</span></div>
+      <div class="bub"><span class="bub-n" style="color:var(--gold)">&#x2B50;</span><span class="bub-l">earn credibility</span></div>
+      <div class="bub"><span class="bub-n" style="color:var(--lavender)">&#x1F680;</span><span class="bub-l">gain influence</span></div>
+    </div>
+
+    <div class="tk" style="max-width:700px;margin:1.5rem auto 0;text-align:left">
+      <div class="tk-i"><span class="tk-d dg"></span>When your message is precise, grounded, and aligned with purpose, people know where you stand.</div>
+      <div class="tk-i"><span class="tk-d dt"></span>Consistency builds credibility. Credibility strengthens your position. Position creates opportunity for change.</div>
+      <div class="tk-i"><span class="tk-d dp"></span>Words from your heart are magnetic for other hearts with similar objectives.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= PRACTICE ======= -->
+<section id="practice">
+  <div class="sec-inner rv">
+    <span class="sec-emoji">&#x270D;&#xFE0F;</span>
+    <span class="sec-doodle dk-teal">~ your turn ~</span>
+    <h2 class="sec-title" style="color:var(--teal)">Time to<br>Practice</h2>
+    <p class="sec-sub">Clarity is a product of practice &#8212; you&#8217;ll find it in the heat of telling, not the silence of preparation. <em>Start before you feel ready.</em></p>
+
+    <div class="ex" data-label="&#x1F9D8; breathe first">
+      <h4>Tactical Breath Reset</h4>
+      <p>Before writing, reset your nervous system. Breathe slowly. Make your exhale longer than your inhale. Do this for 30 seconds. Then proceed.</p>
+    </div>
+
+    <div class="ex" data-label="&#x270D;&#xFE0F; exercise 1">
+      <h4>Introduce Yourself (Present &#8594; Past &#8594; Future)</h4>
+      <p>Write a short self-introduction. Keep it under 60 seconds when spoken aloud.</p>
+      <textarea placeholder="Hi, I'm [name] and I [present role/focus]... My background includes [past credentials]... I'm excited about [future vision]..."></textarea>
+    </div>
+
+    <div class="ex" data-label="&#x1F4A1; exercise 2">
+      <h4>Introduce Your Project</h4>
+      <p>Describe what you&#8217;re building, the problem it addresses, and the world you&#8217;re working toward.</p>
+      <textarea placeholder="I am building [project description]... Right now, [the problem/status quo]... When this succeeds, [the future impact]..."></textarea>
+    </div>
+
+    <div class="ex" data-label="&#x1F525; exercise 3">
+      <h4>The Heart Check</h4>
+      <p>Set aside your slides. Reflect honestly: &#8220;If financial reward were not a factor, would I still believe this serves a meaningful purpose?&#8221;</p>
+      <textarea placeholder="I believe in this because..."></textarea>
+    </div>
+
+    <div class="ex" data-label="&#x1F4DD; exercise 4">
+      <h4>Audit Your Language</h4>
+      <p>Write three sentences about your project. Then rewrite them &#8212; replace hedging language with commitment language.</p>
+      <textarea placeholder="Before: We hope to maybe improve access to...&#10;After: We are committed to transforming access to..."></textarea>
+    </div>
+
+    <div class="ex" data-label="&#x1F5FA;&#xFE0F; exercise 5">
+      <h4>Map Your Ecosystem</h4>
+      <p>Who are your Harbors, Mirrors, and Winds? Name specific people. Where are the gaps?</p>
+      <textarea placeholder="Harbor (safe allies):&#10;Mirror (honest challengers):&#10;Wind (amplifiers):&#10;Gaps I need to fill:"></textarea>
+    </div>
+
+    <div class="ex" data-label="&#x1F3AD; exercise 6">
+      <h4>Craft Your Three Pocket Stories</h4>
+      <p>Draft brief versions of your Origin (&#8220;Why&#8221;), Ripple (&#8220;Who&#8221;), and Vision (&#8220;What If&#8221;) stories.</p>
+      <textarea placeholder="ORIGIN: The moment I realized...&#10;&#10;RIPPLE: There's one person who...&#10;&#10;VISION: Imagine a world where..." style="min-height:140px"></textarea>
+    </div>
+
+    <div class="pq" style="padding:3rem 0 0">
+      <blockquote>&#8220;The awkwardness of a first draft is the learning curve for finding <span class="hl">your signal</span> in all your noise.&#8221;</blockquote>
+      <cite>&#8212; start before you feel ready &#x2728;</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ======= FOOTER ======= -->
+<footer>
+  <p class="ft-brand">The Alchemy of the Pitch</p>
+  <p>GovStack Women in GovTech Challenge 2026 &#8212; Storytelling &amp; Pitch Preparation</p>
+  <p style="margin-top:.4rem">Facilitated by Diane Alarcon &#x2728;</p>
+</footer>
+
+<script>
+// Stars
+!function(){var s=document.getElementById('stars');for(var i=0;i<90;i++){var d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.setProperty('--d',(2+Math.random()*5)+'s');d.style.animationDelay=Math.random()*5+'s';var sz=1+Math.random()*2.5;d.style.width=d.style.height=sz+'px';s.appendChild(d)}}();
+
+// Floaters
+!function(){var em=['&#x2728;','&#x1F31F;','&#x1F4AB;','&#x2B50;','&#x1F33F;','&#x1F331;','&#x1F525;','&#x1F49C;','&#x1FA84;','&#x1F3AF;','&#x1F30A;','&#x1F52D;','&#x1F4AC;','&#x1F496;'];
+var ct=document.getElementById('floaters');for(var i=0;i<14;i++){var f=document.createElement('div');f.className='floater';f.innerHTML=em[i%em.length];f.style.left=Math.random()*94+'%';f.style.setProperty('--spd',(14+Math.random()*22)+'s');f.style.setProperty('--sz',(1.2+Math.random()*1.5)+'rem');f.style.setProperty('--rot',(180+Math.random()*360)+'deg');f.style.animationDelay=Math.random()*22+'s';ct.appendChild(f)}}();
+
+// Progress
+window.addEventListener('scroll',function(){
+  var st=window.scrollY,dh=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(st/dh)*100+'%';
+  document.getElementById('nav').classList.toggle('scrolled',st>50);
+});
+
+// Reveal
+var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){obs.observe(el)});
+
+// Accordion
+function togAcc(h){var b=h.parentElement,o=b.classList.contains('open');document.querySelectorAll('.acc').forEach(function(a){a.classList.remove('open')});if(!o)b.classList.add('open')}
+
+// Active nav
+var secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',function(){var c='';secs.forEach(function(s){if(window.scrollY>=s.offsetTop-130)c=s.id});document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+
+// Card glow
+document.querySelectorAll('.cd').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();var x=e.clientX-r.left-r.width/2;var y=e.clientY-r.top-r.height/2;c.style.setProperty('--a',Math.atan2(y,x)*(180/Math.PI)+'deg')})});
+
+// Playground click
+!function(){var z=document.getElementById('pzone');
+var cols=[{b:'rgba(255,110,180,.2)',c:'var(--hot-pink)'},{b:'rgba(0,201,183,.2)',c:'var(--teal)'},{b:'rgba(245,200,66,.2)',c:'var(--gold)'},{b:'rgba(192,132,252,.2)',c:'var(--lavender)'},{b:'rgba(52,211,153,.2)',c:'var(--mint)'},{b:'rgba(251,113,133,.2)',c:'var(--coral)'}];
+var words=['Clarity!','Trust!','Heart!','Vision!','Courage!','Magic!','Power!','Joy!','Impact!','Truth!','Spark!','Flow!','Light!','Voice!'];
+z.addEventListener('click',function(e){var r=z.getBoundingClientRect();var x=e.clientX-r.left;var y=e.clientY-r.top;var cl=cols[Math.floor(Math.random()*cols.length)];var w=words[Math.floor(Math.random()*words.length)];var el=document.createElement('div');el.className='play-word';el.textContent=w;el.style.background=cl.b;el.style.color=cl.c;el.style.left=(x-30)+'px';el.style.top=(y-14)+'px';el.style.setProperty('--fd',(3+Math.random()*3)+'s');el.style.setProperty('--ddx',(Math.random()*30-15)+'px');el.style.setProperty('--ddy',(-8-Math.random()*25)+'px');el.style.setProperty('--rs',(-5+Math.random()*10)+'deg');el.style.setProperty('--re',(-5+Math.random()*10)+'deg');z.appendChild(el);setTimeout(function(){el.remove()},12000)})}();
+</script>
+</body>
+</html>
